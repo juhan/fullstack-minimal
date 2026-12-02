@@ -1,6 +1,6 @@
 # Build using `docker build -t myapplicationname .`
 # then host the container e.g. `docker run --name container_name --rm -p 8080:8080 myapplicationname`
-FROM mcr.microsoft.com/dotnet/sdk:8.0 as build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 as build
 
 # Install build dependencies
 RUN apt-get update
@@ -23,7 +23,7 @@ RUN cd src/Server && dotnet publish -c Release -o ../../deploy
 RUN npx vite build
 
 # Create production application container
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine
 COPY --from=build /workspace/deploy /app
 COPY --from=build /workspace/deploy-client /app/public
 

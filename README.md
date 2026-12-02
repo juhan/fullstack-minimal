@@ -2,8 +2,8 @@
 
 #### dependencies:
 
-- node.js 18.0+
-- dotnet sdk 8.0+
+- .NET SDK 10.0
+- node.js 20 or later
 - docker (optional)
 
 #### initial setup
@@ -99,4 +99,38 @@ you may want to reclaim the file permissions created by the container, run the f
 ```bash
 sudo chown -R $USER:$USER .
 ```
+
+### what was tried
+
+The commands of "initial setup" and "development" and `npm run build` were
+run in December 2026 on Windows 11 with .NET SDK 10.0.302, node.js 24.19.0
+and npm 12.2.3: the page loads, a to-do item added on the page reaches the
+server and is listed again after a reload, and the production bundle builds.
+
+Not tried: Linux and macOS, the two Docker files (they were moved to the
+.NET 10 images without being run), and the debugger configuration in
+`.vscode`.
+
+With npm 12, `npm install` warns that the install script of `esbuild` was
+not run. The development server and the build work without it.
+
+### origin and licence
+
+This repository is a fork of
+[ieviev/fullstack-minimal](https://github.com/ieviev/fullstack-minimal) by
+ieviev. The application is unchanged. Changes in this fork:
+
+- .NET SDK 10 (`global.json`) and `net10.0` in the three projects;
+- Fable 5 (`.config/dotnet-tools.json`);
+- client packages: Feliz 3, Feliz.Bulma 5, Fable.Elmish 5,
+  Fable.Elmish.React 5, Fable.Elmish.HMR 9, Fable.Remoting.Client 8;
+  Feliz.Router removed (it was not used, and it does not compile against
+  Feliz 3);
+- server packages: Fable.Remoting 6, Saturn 0.17, FSharp.Data 8;
+- `npm run start:dev` works in the Windows command shell;
+- build output of the client (`deploy-client/`, `deploy/`) is ignored by Git;
+- a licence.
+
+Licensed under the MIT licence, see [LICENSE](LICENSE). The original had no
+licence file; the licence was added with the agreement of its author.
 

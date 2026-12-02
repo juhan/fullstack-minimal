@@ -479,3 +479,7 @@ $RECYCLE.BIN/
 # -- fable
 *.fs.js
 *.fs.js.map
+
+# -- build output of the client and of the Docker build
+deploy-client/
+deploy/
